@@ -38,6 +38,35 @@ const Userscontroller = {
     },
     getBaseURL(req: express.Request): string {
         return `${req.protocol}://${req.get("host")}`
+    },
+    async getall(req: express.Request, res: express.Response) {
+        if (!res.locals.userId) {
+            return res.status(403).send({error:"Access Denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (!handler) {
+            return res.status(403).send({error:"Access Denied"})
+        }
+        if(handler?.UserStatus === "admin"){
+            const users = await db.users.findAll();
+            return res.status(200).send(
+                users.map(
+                    ({id, UserName, UserStatus, EmailAddress}) =>
+                    {return {id, UserName, UserStatus, EmailAddress}}
+                )
+            )
+        }
+        const users = await db.users.findAll();
+        return res.status(200).send(
+            users.map(
+                ({id, UserName, UserStatus, EmailAddress}) =>
+                {return {id, UserName, UserStatus, EmailAddress}}
+            )
+        )
+    }
+    else
+    {
+        const User = [handler]
     }
 
 }

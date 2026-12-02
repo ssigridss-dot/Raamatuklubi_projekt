@@ -6,5 +6,9 @@ import UsersController from "../controllers/UsersController.ts";
 const router = express.Router()
 
 router.post("/", checkRequestBody, UsersController.create)
+router.get("/", UsersController.getall)
+//get one
+//update
+//delete
 
 export default router
