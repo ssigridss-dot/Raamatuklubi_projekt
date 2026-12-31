@@ -1,7 +1,8 @@
-import { Sequelize, DataTypes} from "sequelize"
+import { Sequelize, DataTypes, ConnectionTimedOutError} from "sequelize"
 
 //modelpaths
 import UserModel from "./models/User.ts"
+import BookModel from "./models/Book.ts"
 
 const sequelize = new Sequelize(
     process.env.DB_NAME!,
@@ -29,13 +30,15 @@ const connect = async (): Promise<void> => {
 
 //mudeli registratsioon
 const _User = UserModel(sequelize)
+const _Book = BookModel(sequelize)
 
 //andmebaasi instants ja seostused
 
 const db = {
     Sequelize, sequelize,
     //(modelobj)
-    users: _User
+    users: _User,
+    books: _Book
 }
 
 const sync = async(): Promise<void> => {
