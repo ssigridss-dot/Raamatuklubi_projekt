@@ -1,13 +1,14 @@
 import * as express from "express"
 import {db} from "../db.ts"
 import Utilities from "./Utilities.ts"
-import { v7 as uuidv7 } from "uuid"
-import { User } from "../models/User.ts"
+import {v7 as uuidv7} from "uuid"
+import {User} from "../models/User.ts"
 
-const Userscontroller = {
+const UsersController = {
     async create(req: express.Request, res: express.Response) {
         const requiredFields = ['UserName', 'EmailAddress', 'Password', 'PasswordConfirmation']
         const missingFields = requiredFields.filter(field => !req.body[field]);
+
         if (missingFields.length > 0) {
             return res.status(400)
             .send(
@@ -21,9 +22,10 @@ const Userscontroller = {
         if (req.body.Password !== req.body.PasswordConfirmation) {
             return res.status(400)
             .send({
-                error: "Password do not match"
+                error: "Passwords do not match"
             })
         }
+
         const passwordHASH = await Utilities.gimmePassword(req.body.Password)
 
         const result = await db.users.create({
@@ -34,21 +36,23 @@ const Userscontroller = {
             PasswordHASH: passwordHASH
         })
 
-        return res.location('${Utilities.get.BaseURL(req)}/users/${result.id}').sendStatus(201)
+        return res.location(`${Utilities.getBaseURL(req)}/users/${result.id}`).sendStatus(201)
     },
-    getBaseURL(req: express.Request): string {
-        return `${req.protocol}://${req.get("host")}`
-    },
+
     async getall(req: express.Request, res: express.Response) {
         if (!res.locals.userId) {
             return res.status(403).send({error:"Access Denied"})
         }
+
         const handler = await db.users.findByPk(res.locals.userId)
+
         if (!handler) {
             return res.status(403).send({error:"Access Denied"})
         }
-        if(handler?.UserStatus === "admin"){
+
+        if (handler?.UserStatus === "admin") {
             const users = await db.users.findAll();
+
             return res.status(200).send(
                 users.map(
                     ({id, UserName, UserStatus, EmailAddress}) =>
@@ -56,19 +60,18 @@ const Userscontroller = {
                 )
             )
         }
-        const users = await db.users.findAll();
-        return res.status(200).send(
-            users.map(
-                ({id, UserName, UserStatus, EmailAddress}) =>
-                {return {id, UserName, UserStatus, EmailAddress}}
-            )
-        )
-    }
-    else
-    {
-        const User = [handler]
-    }
+        else
+        {
+            const users = [handler]
 
+            return res.status(200).send(
+                users.map(
+                    ({id, UserName, UserStatus, EmailAddress}) =>
+                    {return {id, UserName, UserStatus, EmailAddress}}
+                )
+            )
+        }
+    }
 }
 
-export default Userscontroller
+export default UsersController

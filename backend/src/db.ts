@@ -10,7 +10,10 @@ const sequelize = new Sequelize(
     {
         host: process.env.DB_HOSTNAME!,
         dialect: "mariadb",
-        logging: console.log
+        logging: console.log,
+        dialectOptions: {
+            connectTimeout: 60000
+        }
     }
 )
 
@@ -30,7 +33,7 @@ const _User = UserModel(sequelize)
 //andmebaasi instants ja seostused
 
 const db = {
-    Sequelize, sequelize, 
+    Sequelize, sequelize,
     //(modelobj)
     users: _User
 }

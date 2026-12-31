@@ -8,6 +8,9 @@ const Utilities = {
     },
     async letMeIn(givenPassword: string, givenHash: string):Promise<boolean> {
         return await bcrypt.compare(givenPassword, givenHash)
+    },
+    getBaseURL(req: express.Request): string {
+        return `${req.protocol}://${req.get("host")}`
     }
 }
 
