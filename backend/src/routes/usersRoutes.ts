@@ -9,6 +9,6 @@ router.post("/",checkRequestBody,UsersController.create)
 router.get("/", jwtAuth, UsersController.getall)
 router.get("/:id", jwtAuth, UsersController.getById)
 router.put("/:id",jwtAuth, UsersController.modifyByID)
-//delete
+router.delete("/:id",jwtAuth, UsersController.deleteById)
 
 export default router
