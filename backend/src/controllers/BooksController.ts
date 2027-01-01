@@ -2,6 +2,7 @@ import * as express from "express"
 import {db} from "../db.ts"
 import Utilities from "./Utilities.ts"
 import {v7 as uuidv7} from "uuid"
+import { Book } from "../models/Book.ts"
 
 const BooksController = {
     async create(req: express.Request, res: express.Response) {
@@ -54,7 +55,22 @@ const BooksController = {
                     {return{id, BookName, IsLikedBy, ImageURL}}
             )
         )
-
+    },
+    async getById(req: express.Request, res: express.Response) {
+        const book = await BooksController.getBook(req, res)
+        if (!book) {
+            return
+        }
+        return res.status(200).send(book)
+    },
+    async getBook(req: express.Request, res: express.Response) {
+        let bookID: string = req.params.id as string
+        const book = await db.books.findByPk(bookID)
+        if (!book) {
+            res.status(404).send({error:`Book with this ID is not found. ${bookID}`})
+            return null
+        }
+        return book
     }
 }
 
