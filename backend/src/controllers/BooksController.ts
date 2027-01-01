@@ -45,6 +45,16 @@ const BooksController = {
         .send({"OK":"OK"})
         .status(201);
 
+    },
+    async getall(req: express.Request, res: express.Response) {
+        const books = await db.books.findAll();
+        return res.status(200).send(
+            books.map(
+                ({id, BookName, IsLikedBy, ImageURL}) =>
+                    {return{id, BookName, IsLikedBy, ImageURL}}
+            )
+        )
+
     }
 }
 

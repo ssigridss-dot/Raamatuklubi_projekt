@@ -6,7 +6,7 @@ import jwtAuth from "../controllers/middleware/jwtAuth.ts"
 const router = express.Router();
 
 router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, BooksController.create)
-//getall
+router.get("/", (req, res, next) => {next()}, BooksController.getall)
 //getbyid
 //modifybyid
 //deletebyid
