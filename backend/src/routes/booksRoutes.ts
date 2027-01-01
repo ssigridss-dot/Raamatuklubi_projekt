@@ -8,7 +8,7 @@ const router = express.Router();
 router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, BooksController.create)
 router.get("/", (req, res, next) => {next()}, BooksController.getall)
 router.get("/:id",(req, res, next) => {next()}, BooksController.getById)
-//modifybyid
+router.put("/:id", (req, res, next) => {next()}, jwtAuth, checkRequestBody, BooksController.modifyById)
 //deletebyid
 
 export default router
