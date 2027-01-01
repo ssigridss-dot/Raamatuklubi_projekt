@@ -112,6 +112,26 @@ const BooksController = {
         .send(modifiedBook)
 
     },
+    async deleteById(req: express.Request, res: express.Response) {
+        //must be admin
+        if(!res.locals.userId) {
+            return res.status(403).send({error: "Access Denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (handler?.UserStatus !== "admin") {
+            return res.status(403).send({error: "Access Denied, missing credentials"})
+        }
+        if (!req.params.id) {
+            return res.status(400).send({error:"No id provided."})
+        }
+
+        const bookToBeDeleted = await BooksController.getBook(req, res)
+        if (!bookToBeDeleted) {
+            return;
+        }
+        await bookToBeDeleted.destroy();
+        return res.status(204).send({error:"No content"})
+    },
     async getBook(req: express.Request, res: express.Response) {
         let bookID: string = req.params.id as string
         const book = await db.books.findByPk(bookID)

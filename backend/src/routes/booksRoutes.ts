@@ -9,6 +9,6 @@ router.post("/", (req, res, next) => {next()}, jwtAuth, checkRequestBody, BooksC
 router.get("/", (req, res, next) => {next()}, BooksController.getall)
 router.get("/:id",(req, res, next) => {next()}, BooksController.getById)
 router.put("/:id", (req, res, next) => {next()}, jwtAuth, checkRequestBody, BooksController.modifyById)
-//deletebyid
+router.delete("/:id", (req, res, next) => {next()}, jwtAuth, BooksController.deleteById)
 
 export default router
